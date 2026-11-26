@@ -1,0 +1,272 @@
+{
+  "date": "2026-11-15",
+  "plan_sha256": "c0407c9cf7edd94ed20651fd363e358932d59b772fae90ec4e351baf6ca9d4f3",
+  "input_sha256": "4c54e0d0339a0617e915e73f4298276da7121397abae2f62705a31355712eddb",
+  "ols_check": {
+    "cv_mape": 2.6168420707774187,
+    "temporal_mape": 2.1384869917443883
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "tabpfn": "2.2.1",
+    "torch": "2.8.0+cu128"
+  },
+  "tabpfn_device": "NVIDIA GeForce RTX 5090",
+  "cv": [
+    {
+      "model": "XGBoost",
+      "MAPE_mean": 2.8551954975,
+      "MAPE_std": 0.2864761371,
+      "RMSE_mean": 13.4559977427,
+      "RMSE_std": 2.1107617967,
+      "MAE_mean": 10.3910998808,
+      "MAE_std": 1.1252377443,
+      "R2_mean": 0.9398079063,
+      "R2_std": 0.0267727669
+    },
+    {
+      "model": "LightGBM",
+      "MAPE_mean": 2.8989529356,
+      "MAPE_std": 0.3748498079,
+      "RMSE_mean": 13.4074878868,
+      "RMSE_std": 2.6170673097,
+      "MAE_mean": 10.4906319031,
+      "MAE_std": 1.542029593,
+      "R2_mean": 0.9391523831,
+      "R2_std": 0.0321552639
+    },
+    {
+      "model": "TabPFN",
+      "MAPE_mean": 2.577977203,
+      "MAPE_std": 0.300347244,
+      "RMSE_mean": 12.074252641,
+      "RMSE_std": 2.0054789271,
+      "MAE_mean": 9.3534414444,
+      "MAE_std": 1.1129821215,
+      "R2_mean": 0.951379052,
+      "R2_std": 0.0227258287
+    }
+  ],
+  "temporal": [
+    {
+      "model": "XGBoost",
+      "n": 43,
+      "MAPE": 2.6626033531,
+      "RMSE": 13.0511597079,
+      "MAE": 10.011389444,
+      "R2": 0.8708331942,
+      "MAPE_ci95": "[2.0458765209878753, 3.316616546812591]"
+    },
+    {
+      "model": "LightGBM",
+      "n": 43,
+      "MAPE": 2.5187834802,
+      "RMSE": 12.4580259612,
+      "MAE": 9.4507543877,
+      "R2": 0.8823068533,
+      "MAPE_ci95": "[1.9049434053370464, 3.159352688165084]"
+    },
+    {
+      "model": "TabPFN",
+      "n": 43,
+      "MAPE": 1.9542002017,
+      "RMSE": 9.1423038665,
+      "MAE": 7.276225955,
+      "R2": 0.9366182807,
+      "MAPE_ci95": "[1.5131195690018346, 2.4416521238791202]"
+    }
+  ],
+  "partitions": {
+    "1": {
+      "seed": 42,
+      "n_train": 439,
+      "n_validation": 110,
+      "n_test": 62,
+      "XGBoost": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "trees": 106
+      },
+      "LightGBM": {
+        "learning_rate": 0.03,
+        "num_leaves": 8,
+        "trees": 222
+      },
+      "seconds": 9.6
+    },
+    "2": {
+      "seed": 49,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "trees": 909
+      },
+      "LightGBM": {
+        "learning_rate": 0.1,
+        "num_leaves": 4,
+        "trees": 217
+      },
+      "seconds": 4.1
+    },
+    "3": {
+      "seed": 56,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "trees": 266
+      },
+      "LightGBM": {
+        "learning_rate": 0.03,
+        "num_leaves": 4,
+        "trees": 332
+      },
+      "seconds": 3.9
+    },
+    "4": {
+      "seed": 63,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "trees": 154
+      },
+      "LightGBM": {
+        "learning_rate": 0.1,
+        "num_leaves": 8,
+        "trees": 207
+      },
+      "seconds": 4.2
+    },
+    "5": {
+      "seed": 70,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "trees": 727
+      },
+      "LightGBM": {
+        "learning_rate": 0.1,
+        "num_leaves": 4,
+        "trees": 316
+      },
+      "seconds": 4.0
+    },
+    "6": {
+      "seed": 77,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "trees": 592
+      },
+      "LightGBM": {
+        "learning_rate": 0.03,
+        "num_leaves": 8,
+        "trees": 366
+      },
+      "seconds": 4.1
+    },
+    "7": {
+      "seed": 84,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "trees": 305
+      },
+      "LightGBM": {
+        "learning_rate": 0.1,
+        "num_leaves": 8,
+        "trees": 46
+      },
+      "seconds": 3.8
+    },
+    "8": {
+      "seed": 91,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "trees": 590
+      },
+      "LightGBM": {
+        "learning_rate": 0.03,
+        "num_leaves": 4,
+        "trees": 746
+      },
+      "seconds": 4.1
+    },
+    "9": {
+      "seed": 98,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "trees": 45
+      },
+      "LightGBM": {
+        "learning_rate": 0.1,
+        "num_leaves": 8,
+        "trees": 41
+      },
+      "seconds": 4.2
+    },
+    "10": {
+      "seed": 105,
+      "n_train": 440,
+      "n_validation": 110,
+      "n_test": 61,
+      "XGBoost": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "trees": 177
+      },
+      "LightGBM": {
+        "learning_rate": 0.1,
+        "num_leaves": 8,
+        "trees": 41
+      },
+      "seconds": 3.9
+    },
+    "temporal": {
+      "seed": 42,
+      "n_train": 445,
+      "n_validation": 123,
+      "n_test": 43,
+      "XGBoost": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "trees": 27
+      },
+      "LightGBM": {
+        "learning_rate": 0.03,
+        "num_leaves": 8,
+        "trees": 92
+      },
+      "seconds": 4.0
+    }
+  }
+}

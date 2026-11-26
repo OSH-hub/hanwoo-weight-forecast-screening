@@ -1,0 +1,47 @@
+[
+  {
+    "path": "system/research/growth_lstm/data/TB_BEEF_WT_INFO-2025.csv",
+    "sha256": "4c54e0d0339a0617e915e73f4298276da7121397abae2f62705a31355712eddb",
+    "bytes": 84137
+  },
+  {
+    "path": "system/research/p3_forecasting/kfold_dedup_results.json",
+    "sha256": "da2d8b9d8910240e939552d9dc2a0473b533abdd3bf2a51ae6e46b74324238ab",
+    "bytes": 4636
+  },
+  {
+    "path": "system/research/p3_forecasting/dedup_results.json",
+    "sha256": "f2455d9ea6c900ae35379e02ba23be86494e1369bf339447d4567f23f2cdf443",
+    "bytes": 1695
+  },
+  {
+    "path": "system/research/p3_forecasting/proxy_a_dedup_results.json",
+    "sha256": "b9c635f8a0120adeb81be6e887cc19412816b9aa3fffd14f7845e3fe7af77c7e",
+    "bytes": 68214
+  },
+  {
+    "path": "system/research/growth_lstm/data/dedup/train/train_dataset.csv",
+    "sha256": "93dbf6352e29d06f01f7924a41ab507c914460ced304f1fbab127e7c6f7f3ae4",
+    "bytes": 60978
+  },
+  {
+    "path": "system/research/growth_lstm/data/dedup/validation/validation_dataset.csv",
+    "sha256": "b5911b5bd70a8290b9f5ee5af9091346e4f0c5f191b3d431a8ccbd48d9d159c7",
+    "bytes": 13353
+  },
+  {
+    "path": "system/research/growth_lstm/data/dedup/test/test_dataset.csv",
+    "sha256": "910762268888ed01b3318b19b1940e920778a874fcaff82a66c8a3427ec7beb6",
+    "bytes": 13317
+  },
+  {
+    "path": "data/external/P3_growth/derived/weight_ku1.csv",
+    "sha256": "2db1211f114a64e4076c454547be3d4b36a479bf1bdb9fd03c00097ec1d52906",
+    "bytes": 2007
+  },
+  {
+    "path": "data/external/P3_growth/derived/weight_ku2.csv",
+    "sha256": "9148d235f2a6b92a9956ad1c421232d102b281f04964eef3a3a562d5f03bd8b9",
+    "bytes": 25306
+  }
+]

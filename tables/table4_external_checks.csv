@@ -1,0 +1,6 @@
+check,external_data,animals,primary_cohort,external,ci_low,ci_high
+frozen_regression_latest_weight_gain_mape_pct,hanwoo_steers_weight_ku2,31,3.0552,4.1127,3.1638,5.1954
+frozen_regression_latest_weight_gain_mape_pct,hanwoo_steers_weight_ku1,15,3.0552,8.5067,5.1500,11.9535
+frozen_regression_birth_six_month_mape_pct,brahman,1303,6.8775,57.8368,57.0001,58.6868
+six_month_screening_theta_0.950_f1,brahman,646,0.531,0.6452,0.6006,0.6889
+six_month_screening_theta_0.865_f1,brahman,646,0.692,0.7722,0.7132,0.8235

@@ -1,0 +1,4 @@
+role,birth_years,animals,n_F,n_M,n_N
+Training,2013-2019,445,205,113,127
+Validation,2020,123,54,69,0
+Test,2021,43,22,21,0

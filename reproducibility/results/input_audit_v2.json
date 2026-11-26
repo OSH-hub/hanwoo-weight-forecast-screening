@@ -1,0 +1,26 @@
+{
+  "target_field_mutation_leaves_all_predictor_matrices_unchanged": {
+    "provided": true,
+    "no_gains": true,
+    "recomputed": true,
+    "recomputed_age": true
+  },
+  "all_chronological_dates": true,
+  "target_older_than_last_predictor": true,
+  "target_age_group_counts": {
+    "under335": 26,
+    "335to395": 574,
+    "over395": 11
+  },
+  "birth_year_counts": {
+    "2013": 23,
+    "2014": 56,
+    "2015": 40,
+    "2016": 93,
+    "2017": 88,
+    "2018": 104,
+    "2019": 41,
+    "2020": 123,
+    "2021": 43
+  }
+}

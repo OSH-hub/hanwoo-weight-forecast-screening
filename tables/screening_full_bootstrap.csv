@@ -1,0 +1,3 @@
+window,quantile,replicates,no_test_positive_replicates,precision_lo,precision_hi,recall_lo,recall_hi,F1_lo,F1_hi,specificity_lo,specificity_hi,positive_n_lo,positive_n_hi,theta_lo,theta_hi
+6mo,0.2,2000,0,0.0,1.0,0.0,1.0,0.0,0.8148148148148148,0.6973122593068035,1.0,4.0,16.0,0.745,0.9750000000000001
+9mo,0.2,2000,0,0.3333333333333333,1.0,0.46653846153846157,1.0,0.42857142857142855,0.9411764705882353,0.871764705882353,1.0,4.0,16.0,0.84,0.935

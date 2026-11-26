@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-10-26T04:20:49.399868+00:00",
+  "fixed_before_new_model_results": true,
+  "source_sha256": "4c54e0d0339a0617e915e73f4298276da7121397abae2f62705a31355712eddb",
+  "animals": 611,
+  "partition_cv": "Existing outer KFold(10, shuffle=True, random_state=42); inner validation20% sex-stratified random_state42+7*(fold-1). Same training and validation animals across conditions. No refit on validation.",
+  "partition_temporal": "Birth<=2019 train445, birth2020 validation123, birth2021 test43; equivalent MM12 year<=2020/2021/2022. No N animals in validation/test. Check all training and validation outcome dates precede earliest test9month date before evaluating temporal deployment claim.",
+  "conditions": {
+    "provided": "Original 4weights+sex+birthmonth+3supplied gains; original primary retained.",
+    "no_gains": "Same weights,sex,birthmonth; neural three gain channels fixedzero to retain architecture; regression excludes gains.",
+    "recomputed": "Three adjacent past/current observed weight differences divided by actual prior measurement day intervals, available only at corresponding checkpoint. No supplied gain used.",
+    "recomputed_age": "Recomputed gains plus actual elapsed age days at available checkpoints. Neural has one additional age channel; linear/ridge append weaning,6mo,9mo ages. No future12mo date supplied."
+  },
+  "models": [
+    "OLS",
+    "Ridge",
+    "LSTM",
+    "Transformer",
+    "Sex_mean",
+    "Recent_gain"
+  ],
+  "neural": "V1 architecture, optimizer,batch sizes,patience,LR schedules,epochs and seed per fold unchanged. CPU only;4intra1inter threads. All scalers fit only training. Seed42 temporal. 4conditions*11partitions*2neural=88fits; preserve all results/errors.",
+  "ridge": "ValidationMAPE selects alpha10**arange(-4,5), lowestalpha tie. Linear/ridge categorical sex referenceF.",
+  "forecast_metrics": [
+    "MAPE",
+    "RMSE",
+    "MAE",
+    "R2"
+  ],
+  "cv_reporting": "Same-fold means and sampleSD; no fold-independence significance test. Original providedCV verify against v1 within1e-4MAPE or explain numerical deviation.",
+  "endpoint_age": "Frozen predictions assessed separately for actual target age<335days,335..395days,>395days. Target age not a predictor. Report actualpast/targetage distributions. No claim of exact365day weight.",
+  "forecast_uncertainty": "Temporal fixedfit MAPE bootstrap2000, stratified testsex, percentile95%. Diagnostic conditional on fittedmodel, nottraining/farm uncertainty.",
+  "screening": "Original fixed427/92/92 screening preserved. Additional trainanchored lowweight outcomes for quantiles10%,20%,30%; theta retuned on validation perquantile, no test tuning. Relative observed weight score for6mo/9mo. Original primarytestrelative20% endpoint kept separately.",
+  "screening_uncertainty": "For trainanchored20% scenario: bootstrap2000 independently resampletrain/validation/test within sex; recompute train means+outcome thresholds, retune theta on validation, then evaluate resampledtest. Zero denominator metric=0. Sexcomposition fixed, prevalence free. Report95percentiles and no-positive count; no farmgeneralization claim.",
+  "note": "Analysis plan written on 26 October 2026 before the additional results were computed. Two entries that were workflow instructions rather than analysis settings were removed from this public copy; all analysis settings are unchanged."
+}

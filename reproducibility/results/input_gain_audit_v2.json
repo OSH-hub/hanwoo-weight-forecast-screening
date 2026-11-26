@@ -1,0 +1,47 @@
+{
+  "input_sha256": "4c54e0d0339a0617e915e73f4298276da7121397abae2f62705a31355712eddb",
+  "target_field_mutation_leaves_all_predictor_matrices_unchanged": {
+    "provided": true,
+    "no_gains": true,
+    "recomputed": true,
+    "recomputed_age": true
+  },
+  "all_chronological_dates": true,
+  "target_older_than_last_predictor": true,
+  "gain_comparison_tolerance_kg_day": 0.005,
+  "numerical_roundoff_allowance": 1e-12,
+  "supplied_gain_comparison": {
+    "IYU_DILY_INCR_WGH": {
+      "matches_within_0_005": 611,
+      "MAE_kg_per_day": 0.0024687611631314037,
+      "max_discrepancy": 0.0050000000000000044
+    },
+    "MM6_DILY_INCR_WGH": {
+      "matches_within_0_005": 187,
+      "MAE_kg_per_day": 0.03546005086171898,
+      "max_discrepancy": 0.2414563106796117
+    },
+    "MM9_DILY_INCR_WGH": {
+      "matches_within_0_005": 611,
+      "MAE_kg_per_day": 0.002541876607645606,
+      "max_discrepancy": 0.0050000000000001155
+    }
+  },
+  "target_age_group_counts": {
+    "under335": 26,
+    "335to395": 574,
+    "over395": 11
+  },
+  "birth_year_counts": {
+    "2013": 23,
+    "2014": 56,
+    "2015": 40,
+    "2016": 93,
+    "2017": 88,
+    "2018": 104,
+    "2019": 41,
+    "2020": 123,
+    "2021": 43
+  },
+  "individual_records_exported": false
+}

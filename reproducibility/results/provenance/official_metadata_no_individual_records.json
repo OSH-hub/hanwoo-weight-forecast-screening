@@ -1,0 +1,13 @@
+{
+  "prd_id": "897a24e0-fb58-11ec-af44-31a2f190fd25",
+  "prd_title": "한우 개체 생육정보",
+  "prd_source": "주식회사 와이즈레이크",
+  "summary_info": "■ 상세설명 \n - 한우 개체별 개월수별 체중 정보 제공\n - 한우 개체별 성장에 따른 체중 정보 확인 가능\n - 전라북도 동물위생시험소 축산시험장 제공 데이터\n\n■ 상품 컬럼 정보\n- WT_SEQ : 시퀀스\n- BARCODE : 바코드\n- BIRTH_DT : 생년월일\n- GENDER : 성별\n- BIRTH_WT : 생시_무게(kg)\n- WEAN_WT : 이유시_무게(kg)\n- WEAN_MEASURE_DT : 이유시_측정일\n- WEAN_WT_INC_DAILY : 이유_일당증체(kg)\n- WEAN_WT_CRC : 이유_보정체중(kg)\n- M6_WT : 6개월_무게(kg)\n- M6_MEASURE_DT : 6개월_측정일\n- M6_WT_INC_DAILY : 6개월_일당증체(kg)\n- M6_WT_CRC : 6개월_보정체중(kg)\n- M9_WT : 9개월_무게(kg)\n- M9_MEASURE_DT : 9개월_측정일\n- M9_WT_INC_DAILY : 9개월_일당증체(kg)\n- M9_WT_CRC : 9개월_보정체중(kg)\n- M12_WT : 12개월_무게(kg)\n- M12_MEASURE_DT : 12개월_측정일\n- M12_WT_INC_DAILY : 12개월_일당증체(kg)\n- M12_WT_CRC : 12개월_보정체중(kg)",
+  "ccl": "UNUSED",
+  "data_file_size": 84137,
+  "sample_data": null,
+  "detail_data": "kadxDataDetail233",
+  "prd_reg_date": "2022-07-04",
+  "dataset_ltst_dt": "2023-06-16",
+  "policy_info": "데이터 상품은 디지털화된 상품의 특성상 반품, 취소, 환불 되지 않으나 데이터의 심각한 오류 또는, 상이한 데이터인 경우 구매자가 요구 시 환불을 진행할 수 있습니다."
+}

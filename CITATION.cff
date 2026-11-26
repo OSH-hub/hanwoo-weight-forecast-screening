@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or these tables, please cite the article."
+title: "Hanwoo weight forecasting and low-weight screening: analysis code and aggregate results"
+type: software
+authors:
+  - family-names: Oh
+    given-names: Seunghong
+    affiliation: "ANCHOR Project Group, Konkuk University Glocal Campus"
+repository-code: "https://github.com/OSH-hub/hanwoo-weight-forecast-screening"
+license: MIT
+date-released: "2026-11-26"
+preferred-citation:
+  type: unpublished
+  title: "Forecasting twelve-month weight and screening for low relative weight in Hanwoo cattle"
+  authors:
+    - family-names: Oh
+      given-names: Seunghong
+  year: 2026
