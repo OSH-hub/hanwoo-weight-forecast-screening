@@ -1,10 +1,3 @@
-"""Recalculate P3 baselines and screening without neural-network dependencies.
-
-Reads confidential source records locally; writes aggregate outputs only.
-No animal identifiers or individual measurements are exported.
-Usage: python recalculate_primary.py --hanwoo-root PATH_TO_HANWOO_SCI --out EMPTY_SCRATCH_PATH
-This v2-safe adaptation never writes the final manuscript or submission directories.
-"""
 from pathlib import Path
 import argparse, hashlib, json, platform
 import numpy as np
@@ -45,7 +38,6 @@ assert set(df.BRCD_INFO)==set(pd.concat(splits.values()).BRCD_INFO)
 numeric=['DELV_WT','IYU_WT','MM6_WT','MM9_WT','IYU_DILY_INCR_WGH','MM6_DILY_INCR_WGH','MM9_DILY_INCR_WGH']
 def xmat(d):
     month=pd.to_datetime(d.BRTH_YMD,format='%Y%m%d').dt.month.to_numpy()
-    # Fixed F/M/N vocabulary; reference F. No outcome is used to encode sex.
     return np.column_stack([d[numeric].to_numpy(float),month,(d.SEX_NM=='M').astype(int),(d.SEX_NM=='N').astype(int)])
 
 def daygap(d,a,b):
@@ -63,7 +55,6 @@ def fit_baselines(tr,va,te):
         loss=metrics(va.MM12_WT,model.predict(Xva))['MAPE']
         if best is None or loss<best[0]: best=(loss,float(alpha),model)
     result['Ridge']=best[2].predict(Xte);selected['ridge_alpha']=best[1]
-    # Target measurement dates from the test animals are never used as predictors.
     delay=pd.Series(daygap(tr,'MM9_MSMT_YMD','MM12_MSMT_YMD')).groupby(tr.SEX_NM.reset_index(drop=True)).median()
     gain=(te.MM9_WT.to_numpy()-te.MM6_WT.to_numpy())/daygap(te,'MM6_MSMT_YMD','MM9_MSMT_YMD')
     result['Recent_gain']=te.MM9_WT.to_numpy()+gain*te.SEX_NM.map(delay).to_numpy()
@@ -110,7 +101,6 @@ def det(y,p):
 
 def bootstrap(y,p,interval,seed=42,n=10000):
     rng=np.random.default_rng(seed);pos=np.flatnonzero(y);neg=np.flatnonzero(~y)
-    # Same positive/negative stratification and percentile convention as the archived analysis.
     vals=[]
     for b in range(n):
         ix=np.r_[rng.choice(pos,len(pos),replace=True),rng.choice(neg,len(neg),replace=True)]
@@ -141,11 +131,9 @@ for window,obs,date in [('6mo','MM6_WT','MM6_MSMT_YMD'),('9mo','MM9_WT','MM9_MSM
     for rule,p in flags.items():
         point=det(yte,p);tp=interval[yte&p]
         screen.append(dict(window=window,rule=rule,n_test=len(te),n_positive=int(yte.sum()),**point,measurement_interval_days=float(tp.mean()),**bootstrap(yte,p,interval)))
-    # Frozen original flags; only evaluation definition changes, matching archived sensitivity.
     for ref,refdf in [('test',te),('train',tr),('validation',va)]:
         yy,thr=labels(te,refdf);p=flags['RelDev'];tp=interval[yy&p]
         sensitivity.append(dict(window=window,definition_reference=ref,n_positive=int(yy.sum()),**det(yy,p),measurement_interval_days=float(tp.mean()) if len(tp) else None,**{f'threshold_{s}':float(thr[s]) for s in ['F','M','N']}))
-    # Additional operational scenario: train-anchored labels for both tuning and testing.
     yvt,thr=labels(va,tr);ytt,_=labels(te,tr)
     theta2=max(np.linspace(.70,1.05,71),key=lambda t:det(yvt,vscore<t)['F1'])
     p=tscore<theta2;tp=interval[ytt&p]
@@ -159,8 +147,6 @@ for name,d in [('all',df),*splits.items()]:
     cohort.append(dict(split=name,n=len(d),**{f'n_{s}':int((d.SEX_NM==s).sum()) for s in ['F','M','N']},**{f'{c}_mean':float(d[c].mean()) for c in ['DELV_WT','IYU_WT','MM6_WT','MM9_WT','MM12_WT']},**{f'{c}_sd':float(d[c].std(ddof=1)) for c in ['DELV_WT','IYU_WT','MM6_WT','MM9_WT','MM12_WT']}))
 pd.DataFrame(cohort).to_csv(OUT/'tables/table1_cohort.csv',index=False)
 
-# Public independent trajectories: frozen, deterministic recent-growth extrapolation.
-# This is NOT an external validation of the four-checkpoint neural models.
 external=[]
 for name,treat in [('weight_ku1','level'),('weight_ku2','treat')]:
     d=pd.read_csv(ROOT/f'data/external/P3_growth/derived/{name}.csv')
@@ -179,7 +165,6 @@ for name,treat in [('weight_ku1','level'),('weight_ku2','treat')]:
     external.append(dict(dataset=name,n_rows=len(d),unique_codes=int(d.animal.nunique()),ambiguous_codes_excluded=len(ambiguous),n_evaluable=len(pred),**metrics(target,pred),mean_input1_month=float(np.mean(np.asarray(ages)[:,0])),mean_input2_month=float(np.mean(np.asarray(ages)[:,1])),mean_target_month=float(np.mean(np.asarray(ages)[:,2])),scope='Independent deterministic extrapolation; not neural-model validation; no diagnoses'))
 pd.DataFrame(external).to_csv(OUT/'tables/external_steers_extrapolation.csv',index=False)
 
-# New figures generated only from aggregate data; no identifiers or individual records.
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False})
 fig,ax=plt.subplots(figsize=(7.5,4.2))
 suffix='_corrected' if neural_path.exists() else '_archived'
@@ -202,7 +187,6 @@ axs[0].set_ylabel('Screening metric');fig.legend(*axs[0].get_legend_handles_labe
 sources=[DATA/'TB_BEEF_WT_INFO-2025.csv',OLD/'kfold_dedup_results.json',OLD/'dedup_results.json',OLD/'proxy_a_dedup_results.json']+[DATA/f'dedup/{s}/{s}_dataset.csv' for s in splits]+[ROOT/f'data/external/P3_growth/derived/{n}.csv' for n in ['weight_ku1','weight_ku2']]
 dump('input_manifest.json',[dict(path=str(p.relative_to(ROOT)).replace('\\','/'),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size) for p in sources])
 dump('recalculation_summary.json',dict(cohort=cohort,forecasting_cv=summary,forecasting_fixed=fixed,fixed_ridge_alpha=sel['ridge_alpha'],screening=screen,calibration=cal,label_sensitivity=sensitivity,external_feasibility=external,cv_audit=audit,software=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__,sklearn=sklearn.__version__,matplotlib=matplotlib.__version__),neural_models_retrained=neural_path.exists()))
-# Regression checks assert recovered original estimates, not newly chosen targets.
 archive=json.loads((OLD/'proxy_a_dedup_results.json').read_text(encoding='utf-8'))
 for r in screen:
     if r['rule']=='All_positive':continue

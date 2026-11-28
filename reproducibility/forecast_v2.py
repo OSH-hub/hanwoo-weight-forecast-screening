@@ -1,8 +1,3 @@
-"""Prespecified P3 v2 forecasting; aggregate public outputs, separate private predictions.
-
-Raw records never leave the supplied data path. Private NPZs contain row positions
-and predictions and must NOT be included in a submission/public package.
-"""
 import os
 for k,v in {'CUDA_VISIBLE_DEVICES':'-1','OMP_NUM_THREADS':'4','TF_NUM_INTRAOP_THREADS':'4','TF_NUM_INTEROP_THREADS':'1','TF_CPP_MIN_LOG_LEVEL':'2'}.items():os.environ.setdefault(k,v)
 import argparse,json,hashlib,time,platform,traceback

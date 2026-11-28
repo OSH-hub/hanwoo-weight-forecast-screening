@@ -1,8 +1,3 @@
-"""Draw the study-design flowchart (Figure 1) from the counts stated in the Methods.
-
-Presentation only: no data file is read. Usage:
-    python render_study_design_figure.py --out figures
-"""
 from pathlib import Path
 import argparse
 import matplotlib
@@ -31,13 +26,11 @@ def draw(out):
     fig, ax = plt.subplots(figsize=(7.1, 5.5))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')
 
-    # Row 1: records
     box(ax, 0.02, 0.80, 0.96, 0.18, 'Public Hanwoo growth records (611 animals after removing one duplicate)',
         ['Inputs: recorded weights at birth, weaning, six months and nine months,',
          'supplied daily gains, sex code and birth month',
          'Target: recorded nominal twelve-month weight'], 'data')
 
-    # Row 2: partitions
     box(ax, 0.02, 0.555, 0.27, 0.175, 'Ten-fold cross-validation',
         ['all 611 animals, animal-disjoint;', '20% of each training set', 'held out for model selection'], 'split')
     box(ax, 0.31, 0.555, 0.27, 0.175, 'Later-cohort test',
@@ -45,7 +38,6 @@ def draw(out):
     box(ax, 0.61, 0.555, 0.37, 0.175, 'Fixed split',
         ['training 427, validation 92, test 92', '(sex-stratified, animal-disjoint);', 'used for the screening analyses'], 'split')
 
-    # Row 3: analyses
     box(ax, 0.02, 0.235, 0.56, 0.245, 'Forecasting of twelve-month weight',
         ['Baselines: sex mean, recent-growth extrapolation',
          'Primary models: linear regression, ridge regression,',
@@ -58,7 +50,6 @@ def draw(out):
          'Outcome: lowest 20% at twelve months', 'Metrics: precision, recall, F1,',
          'bootstrap intervals'], 'screen')
 
-    # Row 4: external
     box(ax, 0.02, 0.0, 0.96, 0.165, 'External data checks (coefficients and thresholds frozen from the primary cohort)',
         ['Reduced-input regressions: public Hanwoo steer tables (31 and 15 animals), Brahman table (1,303 animals)',
          'Six-month screening threshold: Brahman evaluation animals (646) with local reference means'], 'external')

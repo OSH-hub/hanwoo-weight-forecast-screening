@@ -1,4 +1,3 @@
-"""Sequential CPU runner. Do not silently overwrite incomplete or failed runs."""
 import argparse,subprocess,sys,json
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--out',required=True);p.add_argument('--private',required=True);a=p.parse_args()

@@ -1,14 +1,3 @@
-"""External data checks for the Hanwoo twelve-month weight study.
-
-Reduced-input regressions and the six-month screening thresholds are fitted or fixed on the primary cohort
-and applied unchanged to public tables: Hanwoo steer trajectories (adatalab/hanwoo, weight_ku1 and weight_ku2)
-and the Brahman table published as S1 of Crispim et al. (2015). Neural models are not used.
-
-Usage:
-  python external_checks.py --primary PRIMARY_CSV --ku1 weight_ku1.csv --ku2 weight_ku2.csv       --brahman journal.pone.0139906.s001.csv --brahman-candidate candidate_brahman_1255.csv --out NEW_DIR
-
-Outputs are aggregate JSON and CSV files. No animal identifier is written.
-"""
 from pathlib import Path
 import argparse, hashlib, json
 import numpy as np, pandas as pd
@@ -16,9 +5,9 @@ from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.model_selection import KFold, train_test_split
 from sklearn.preprocessing import StandardScaler
 
-DPM = 30.4375   # days per month
+DPM = 30.4375
 SEED = 42
-A = None        # parsed arguments
+A = None
 OUT = None
 
 
@@ -141,7 +130,6 @@ def part_b(d, res):
     res['B_sample'] = {'brah_rows': len(br), 'with_wt0_wt6_wt12': len(b), 'cohorts': int(b.Cohort.nunique()), 'bloc_counts': b.Bloc.value_counts().to_dict(),
                        'wt_mean_sd': {c: [float(b[c].mean()), float(b[c].std())] for c in ('WT0', 'WT6', 'WT12')},
                        'primary_mean_sd': {'birth': [float(d.DELV_WT.mean()), float(d.DELV_WT.std())], 'm6': [float(d.MM6_WT.mean()), float(d.MM6_WT.std())], 'm12': [float(d.MM12_WT.mean()), float(d.MM12_WT.std())]}}
-    # B1: frozen transfer of the primary-cohort regression
     m = LinearRegression().fit(d[['DELV_WT', 'MM6_WT']].values, d.MM12_WT); p = m.predict(b[['WT0', 'WT6']].values)
     cal = LinearRegression().fit(p.reshape(-1, 1), b.WT12)
     folds = []
@@ -152,7 +140,6 @@ def part_b(d, res):
                                  'point': metrics(b.WT12, p), 'ci95': boot(b.WT12, p),
                                  'calibration_slope': float(cal.coef_[0]), 'calibration_intercept': float(cal.intercept_),
                                  'wt6_outside_training_range': int(((b.WT6 < d.MM6_WT.min()) | (b.WT6 > d.MM6_WT.max())).sum())}
-    # B2: baselines refitted within the Brahman table
     res['B2_within_brahman_cv'] = brahman_cv(b)
     cand = pd.read_csv(A.brahman_candidate); res['B2_within_candidate1255_cv'] = {'n': len(cand), **brahman_cv(cand)}
     lobo = {}
@@ -164,7 +151,6 @@ def part_b(d, res):
     for k, v in res['B2_within_brahman_cv'].items(): rows.append({'analysis': f'B2 10-fold {k}', 'n': len(b), **{a: x[0] for a, x in v.items()}, **{a + '_sd': x[1] for a, x in v.items()}})
     for k, v in lobo.items(): rows.append({'analysis': f'B2 leave-out Bloc {k} OLS', **v})
     pd.DataFrame(rows).to_csv(OUT / 'B_brahman_forecast.csv', index=False)
-    # B3: screening with frozen thresholds
     ref_idx, ev_idx = train_test_split(np.arange(len(b)), test_size=0.5, random_state=SEED, stratify=b.Cohort.where(b.Cohort.map(b.Cohort.value_counts()) >= 2, 'small'))
     ref, ev = b.iloc[ref_idx], b.iloc[ev_idx]
     ok = ref.Cohort.value_counts(); ok = set(ok[ok >= 5].index); dropped = sorted(set(b.Cohort) - ok)

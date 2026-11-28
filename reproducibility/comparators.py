@@ -1,15 +1,3 @@
-"""Additional comparator models on the partitions of the primary forecasting analysis.
-
-Gradient-boosted trees, a random forest and a linear mixed-effects growth model are fitted on the same
-internal training animals, selected on the same validation animals and evaluated on the same outer test
-animals as the primary comparison. See comparators_plan.md. Requires the source records.
-
-Usage:
-  python comparators.py --data PRIMARY_CSV --out NEW_DIR [--plan comparators_plan.md]
-
-forecast_v2.py must be importable (same folder). Outputs are aggregate CSV/JSON; no animal identifier
-or per-animal prediction is written.
-"""
 from pathlib import Path
 import argparse, hashlib, json, sys, warnings
 import numpy as np, pandas as pd
@@ -47,7 +35,6 @@ def fit_rf(Xtr, ytr, Xva, yva, seed):
 
 
 def fixed_design(age, sex):
-    """sex code x (1, t, t^2, t^3); columns ordered by sex then power."""
     cols = []
     for s in SEXES:
         ind = (sex == s).astype(float)
@@ -56,9 +43,8 @@ def fixed_design(age, sex):
 
 
 def fit_mixed(d, ages, target_age, tr, te):
-    """Returns predictions for te at the sex-specific median twelve-month age of tr, and fit information."""
     sex = d.SEX_NM.to_numpy(); W = d[WEIGHTS].to_numpy(float); y12 = d.MM12_WT.to_numpy(float)
-    A = np.column_stack([ages, target_age]) / 365.0; Y = np.column_stack([W, y12])             # five records per animal
+    A = np.column_stack([ages, target_age]) / 365.0; Y = np.column_stack([W, y12])
     rows_age = A[tr].ravel(); rows_y = Y[tr].ravel(); rows_sex = np.repeat(sex[tr], 5); groups = np.repeat(np.arange(len(tr)), 5)
     exog = fixed_design(rows_age, rows_sex); exog_re = np.column_stack([np.ones_like(rows_age), rows_age])
     with warnings.catch_warnings(record=True) as w:

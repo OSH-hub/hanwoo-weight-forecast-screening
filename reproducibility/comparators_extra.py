@@ -1,14 +1,3 @@
-"""XGBoost, LightGBM and TabPFN on the partitions of the primary forecasting analysis.
-
-Same internal training, validation and outer test animals as the primary comparison and comparators.py.
-See comparators_plan_addendum.md. Requires the source records, forecast_v2.py in the same folder and,
-for TabPFN, the publicly downloadable regression weights. TabPFN inference is local.
-
-Usage:
-  python comparators_extra.py --data PRIMARY_CSV --out NEW_DIR [--plan comparators_plan_addendum.md] [--device cuda]
-
-Outputs are aggregate CSV/JSON; no animal identifier or per-animal prediction is written.
-"""
 from pathlib import Path
 import argparse, hashlib, json, sys, time
 from importlib.metadata import version
@@ -19,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from forecast_v2 import load, matrices, partition, metrics, bootstrap_mape   # noqa: E402
 
 PARTS = [str(k) for k in range(1, 11)] + ['temporal']
-OLS_CV, OLS_TEMPORAL = 2.6168420707774174, 2.1384869917443776   # published linear-regression MAPE
+OLS_CV, OLS_TEMPORAL = 2.6168420707774174, 2.1384869917443776
 
 
 def mape(y, p): return float(np.mean(np.abs(p - y) / y) * 100)
@@ -63,7 +52,6 @@ def main():
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=False)
     d, dt, ages, target_age, gains = load(a.data); _, X = matrices(d, ages, gains, 'provided'); X = np.asarray(X, float)
     y = d.MM12_WT.to_numpy(float); sex = d.SEX_NM.to_numpy()
-    # environment check before any new model is fitted
     chk = {}
     for part in PARTS:
         (tr, va, te), seed = partition(d, part); chk[part] = mape(y[te], LinearRegression().fit(X[tr], y[tr]).predict(X[te]))

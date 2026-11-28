@@ -1,4 +1,3 @@
-"""Prespecified endpoint sensitivities; no animal-level outputs are written."""
 import argparse,json,hashlib
 from pathlib import Path
 import numpy as np

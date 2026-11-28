@@ -1,11 +1,3 @@
-"""Render Figures 2 and 3 of the article from the aggregate tables.
-
-Presentation only: every plotted coordinate is read from the CSV files in tables/.
-Figures carry panel letters and no embedded titles.
-
-Usage (from the repository root):
-    python reproducibility/render_display_figures.py --tables tables --out figures
-"""
 from pathlib import Path
 import argparse
 import numpy as np
@@ -25,7 +17,6 @@ def save(fig, stem):
 
 
 def p3(tables, out):
-    # Figure 2: ten-fold forecasting MAPE, mean and sample SD across the same outer folds.
     d = pd.read_csv(tables / 'table2_forecasting_cv.csv').set_index('model')
     rows = [('Sex_mean', 'Sex mean', '#999999'), ('Recent_gain', 'Recent growth extrapolation', '#999999'),
             ('OLS', 'Linear regression', '#2F6B9A'), ('Ridge', 'Ridge regression', '#2F6B9A'),
@@ -39,7 +30,6 @@ def p3(tables, out):
     ax.set_xlabel('MAPE (%) across the same ten outer test folds'); ax.grid(axis='x', alpha=.2); ax.set_axisbelow(True)
     fig.tight_layout(); save(fig, out / 'Figure2')
 
-    # Figure 3: input-definition sensitivity; ten-fold mean and SD (a) and later-cohort test with 95% intervals (b).
     import json
     cv = pd.read_csv(tables / 'input_definition_cv.csv'); allp = pd.read_csv(tables / 'forecast_all_partitions.csv')
     tp = allp[allp.partition.astype(str) == 'temporal']
